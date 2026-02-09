@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Examination System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Exam System</h2>
+  <a onclick="showSection('profile')">Student Profile</a>
+  <a onclick="showSection('exam')">Exams</a>
+  <a onclick="showSection('result')">Results</a>
+  <a onclick="showSection('settings')">Settings</a>
+</div>
+
+<div class="content">
+  <section id="profile" class="card">
+    <h2>Student Profile</h2>
+    <input id="sname" placeholder="Student Name">
+    <input id="sid" placeholder="Student ID">
+    <button onclick="saveProfile()">Save Profile</button>
+    <p id="profileMsg"></p>
+  </section>
+
+  <section id="exam" class="card hidden">
+    <h2>Available Exams</h2>
+    <input id="examName" placeholder="Exam Name">
+    <input id="subject" placeholder="Subject">
+    <input id="duration" placeholder="Duration (min)">
+    <button onclick="addExam()">Add Exam</button>
+    <table>
+      <thead><tr><th>Exam</th><th>Subject</th><th>Duration</th></tr></thead>
+      <tbody id="examTable"></tbody>
+    </table>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2>Results</h2>
+    <button onclick="generateResult()">Generate Dummy Result</button>
+    <table>
+      <thead><tr><th>Exam</th><th>Score</th></tr></thead>
+      <tbody id="resultTable"></tbody>
+    </table>
+  </section>
+
+  <section id="settings" class="card hidden">
+    <h2>Settings</h2>
+    <label><input type="checkbox"> Dark Mode (UI demo)</label><br><br>
+    <button onclick="clearData()">Clear All Data</button>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
